@@ -1,0 +1,54 @@
+{
+  "test_seats_that_do_not_exist": {
+    "title": "Sold a seat that is not there",
+    "complaint": "I was sold a ticket for a seat that does not exist in this cinema."
+  },
+  "test_first_and_last_seats_exist": {
+    "title": "A real seat is refused",
+    "complaint": "The site says my seat does not exist. I am looking at it right now!",
+    "shows": "no such seat"
+  },
+  "test_back_rows_cost_more": {
+    "title": "Wrong prices on some rows",
+    "complaint": "Prices are wrong on some rows. Only the last two rows should be 350.",
+    "shows": "assert"
+  },
+  "test_group_price_adds_up": {
+    "title": "Wrong price for a group",
+    "complaint": "We booked three seats together and the total is wrong.",
+    "shows": "assert"
+  },
+  "test_all_seats_in_a_group_are_booked": {
+    "title": "Not all seats are booked",
+    "complaint": "I booked three seats and only some of them are actually ours.",
+    "shows": "assert"
+  },
+  "test_taken_seat_cannot_be_booked_again": {
+    "title": "Same seat sold twice",
+    "complaint": "There is already someone sitting in the seat you sold me.",
+    "shows": "DID NOT RAISE"
+  },
+  "test_cancel_only_frees_your_own_seats": {
+    "title": "Cancelling affects others",
+    "complaint": "A stranger cancelled their booking, and now there is a problem with mine.",
+    "shows": "assert"
+  },
+  "test_find_seats_together_skips_taken_ones": {
+    "title": "Seats are not together",
+    "complaint": "I asked for three seats together and what I got was not three free seats in a line.",
+    "shows": "assert"
+  },
+  "test_find_a_whole_row": {
+    "title": "Cannot find eight seats together",
+    "complaint": "I asked for eight seats next to each other. The cinema is empty and every row has eight seats, but it does not find them."
+  },
+  "test_no_group_is_bigger_than_a_row": {
+    "title": "Group is bigger than a row",
+    "complaint": "I asked for nine seats together. A row only has eight, so what did you book me?"
+  },
+  "test_half_full": {
+    "title": "Wrong number on the screen",
+    "complaint": "The hall is half full, but the screen in my office shows a different number.",
+    "shows": "assert"
+  }
+}

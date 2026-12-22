@@ -1,0 +1,26 @@
+{
+  "Line 1 of what it prints": {
+    "title": "The transfer went wrong",
+    "complaint": "I had 100 and a friend sent me 300. My balance should be 400, and it is not."
+  },
+  "Line 2 of what it prints": {
+    "title": "My account should be at zero",
+    "complaint": "I took out all my money. My balance should be exactly 0."
+  },
+  "Line 3 of what it prints": {
+    "title": "I went below zero",
+    "complaint": "I went 500 below zero, and the fee is 25. The balance on my statement does not fit."
+  },
+  "Line 4 of what it prints": {
+    "title": "No limit",
+    "complaint": "A customer borrowed 500 and then asked for 1 more. The 1 more should be refused, and it was not."
+  },
+  "Line 5 of what it prints": {
+    "title": "The bank does not add up",
+    "complaint": "I added up all the accounts by hand. The report shows a different total."
+  },
+  "Line 6 of what it prints": {
+    "title": "My history is wrong",
+    "complaint": "The list of what happened on my account is not what I did."
+  }
+}

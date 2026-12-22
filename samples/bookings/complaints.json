@@ -1,0 +1,67 @@
+{
+  "one meeting can start when another ends": {
+    "title": "Cannot book right after a meeting",
+    "complaint": "Blue is free from 11. I tried to book 11 to 12 and it says already booked.",
+    "shows": "already booked"
+  },
+  "one meeting can end when another starts": {
+    "title": "Cannot book right before a meeting",
+    "complaint": "I only need Blue from 8 to 9, before the next meeting. It will not let me.",
+    "shows": "already booked"
+  },
+  "a room cannot be booked twice": {
+    "title": "Two teams in the same room",
+    "complaint": "Two teams just walked into the same room. Both have a booking.",
+    "shows": "expected this to throw"
+  },
+  "another room is free at the same time": {
+    "title": "One busy room blocks them all",
+    "complaint": "Someone is in Blue, so now I cannot book Green either?",
+    "shows": "already booked"
+  },
+  "you can stay until the office closes": {
+    "title": "Cannot book the last hour",
+    "complaint": "The office is open until 20:00. Why can I not book until 20:00?",
+    "shows": "the office is closed"
+  },
+  "nobody books after closing time": {
+    "title": "Booked after closing time",
+    "complaint": "Security here. Somebody booked a room until 21:00. We lock up at 20:00.",
+    "shows": "expected this to throw"
+  },
+  "nobody books before opening time": {
+    "title": "Booked before opening time",
+    "complaint": "There is a meeting at 7 in the morning. Nobody can get in before 8.",
+    "shows": "expected this to throw"
+  },
+  "four hours is allowed": {
+    "title": "Four hours is refused",
+    "complaint": "The rule says four hours at most. I asked for exactly four and was refused.",
+    "shows": "too long"
+  },
+  "five hours is too long": {
+    "title": "A five hour booking got through",
+    "complaint": "One person has blocked Green for five hours. I thought four was the limit.",
+    "shows": "expected this to throw"
+  },
+  "a meeting cannot end when it starts": {
+    "title": "A meeting with no length",
+    "complaint": "There is a meeting in the calendar from 12 to 12. What is that?",
+    "shows": "expected this to throw"
+  },
+  "cancel only removes your own booking": {
+    "title": "Cancelling breaks other bookings",
+    "complaint": "Asha cancelled a meeting in Blue, and something is wrong with the bookings now.",
+    "shows": "expected"
+  },
+  "hours of one person are added up": {
+    "title": "Wrong number of hours",
+    "complaint": "My report says I used the wrong number of hours. I had two and then three.",
+    "shows": "expected"
+  },
+  "the first free hour is found": {
+    "title": "Wrong free slot",
+    "complaint": "I pressed Next free slot for Blue and it gave me a time that makes no sense.",
+    "shows": "expected"
+  }
+}

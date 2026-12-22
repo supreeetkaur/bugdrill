@@ -1,0 +1,26 @@
+{
+  "Line 1 of what it prints": {
+    "title": "The items do not add up",
+    "complaint": "Two lamps for 400 each and two cables for 100 each. That is 1000, and your shop says something else."
+  },
+  "Line 2 of what it prints": {
+    "title": "Wrong amount at the end",
+    "complaint": "My items cost 1000 and shipping is 60. That is not what I was asked to pay."
+  },
+  "Line 3 of what it prints": {
+    "title": "My coupon",
+    "complaint": "I used SAVE10 on an order of 1000. I should pay 900 and shipping, and I do not."
+  },
+  "Line 4 of what it prints": {
+    "title": "I am a member",
+    "complaint": "Members get free shipping. My order was 1000, and the amount to pay is not 1000."
+  },
+  "Line 5 of what it prints": {
+    "title": "It says sold out",
+    "complaint": "You have two lamps and I want two. Your shop says that is not possible."
+  },
+  "Line 6 of what it prints": {
+    "title": "Sold too many",
+    "complaint": "We have one lamp left, and the shop just sold two of them."
+  }
+}

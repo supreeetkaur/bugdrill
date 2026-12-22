@@ -1,0 +1,33 @@
+{
+  "test_december_total": {
+    "title": "Wrong total for December",
+    "complaint": "The December number in my report does not match the bank. It should be 6000."
+  },
+  "test_every_customer_is_listed": {
+    "title": "A customer is missing",
+    "complaint": "Dev signed up last week. Why is Dev missing from the customer list?"
+  },
+  "test_customers_with_most_orders_come_first": {
+    "title": "Customers in the wrong order",
+    "complaint": "The customer list should start with our most loyal people. It does not.",
+    "shows": "[0, 2"
+  },
+  "test_newest_order_of_each_customer": {
+    "title": "Wrong last order date",
+    "complaint": "The list says Asha last ordered in November. Asha ordered in December too.",
+    "shows": "assert"
+  },
+  "test_best_seller_comes_first": {
+    "title": "Wrong best seller",
+    "complaint": "We sell more mugs than anything. The best seller report does not agree.",
+    "shows": "assert"
+  },
+  "test_product_with_exactly_five_pieces_is_included": {
+    "title": "Lamps missing from the list",
+    "complaint": "We sold exactly five lamps, which is enough for the best seller list. They are not on it."
+  },
+  "test_products_that_hardly_sell_are_left_out": {
+    "title": "Desks should not be listed",
+    "complaint": "We sold four desks. The best seller list needs five, so why are desks on it?"
+  }
+}

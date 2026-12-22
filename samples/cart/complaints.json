@@ -1,0 +1,66 @@
+{
+  "subtotal counts every item": {
+    "title": "Wrong cart total",
+    "complaint": "Three pens and a book in my cart. That is 360, but the total says something else.",
+    "shows": "expected"
+  },
+  "adding the same thing twice makes one line": {
+    "title": "Same item added twice",
+    "complaint": "I added one pen, then two more. The cart does not say three.",
+    "shows": "to equal"
+  },
+  "other lines stay the same": {
+    "title": "Other items change too",
+    "complaint": "I added a pen and the number of books in my cart changed too!",
+    "shows": "expected"
+  },
+  "zero of something is refused": {
+    "title": "An order for zero pens",
+    "complaint": "We got an order from the website with zero pens in it. What should we pack?"
+  },
+  "you can buy the last one in stock": {
+    "title": "Cannot buy the last one",
+    "complaint": "The page says one book left. When I add it, it says there is not enough.",
+    "shows": "not enough"
+  },
+  "you cannot buy more than there is": {
+    "title": "Sold more than we have",
+    "complaint": "Warehouse here. The site sold three copies of a book. We only have two."
+  },
+  "coupon works at exactly the minimum": {
+    "title": "Coupon fails at exactly 500",
+    "complaint": "The coupon says for orders of 500 or more. My order is exactly 500 and I got nothing.",
+    "shows": "expected 0 to"
+  },
+  "coupon stops at its maximum": {
+    "title": "Coupon gives too much",
+    "complaint": "Finance here. A customer got far more than 150 off with the DEC10 coupon.",
+    "shows": "expected 400"
+  },
+  "coupon still works on its last day": {
+    "title": "Coupon fails on its last day",
+    "complaint": "My coupon is valid until today. It is today. It does not work.",
+    "shows": "expected 0 to"
+  },
+  "old coupon gives nothing": {
+    "title": "Old coupon still works",
+    "complaint": "People are still using a coupon that ended yesterday.",
+    "shows": "expected 100"
+  },
+  "shipping is free from 999": {
+    "title": "No free shipping at 999",
+    "complaint": "Free shipping from 999, says the banner. I paid 999 and was charged for shipping."
+  },
+  "small orders pay for shipping": {
+    "title": "Wrong shipping on small orders",
+    "complaint": "My order was 998, so shipping should be 60. That is not what I was charged."
+  },
+  "express always costs 120": {
+    "title": "Wrong express price",
+    "complaint": "I chose express and the shipping price is not the 120 it said."
+  },
+  "checkout takes off the coupon and adds shipping": {
+    "title": "Wrong amount at checkout",
+    "complaint": "Two books with a coupon. The final amount at checkout is wrong."
+  }
+}

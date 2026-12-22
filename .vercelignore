@@ -1,0 +1,7 @@
+web/dist
+web/node_modules
+.venv
+.env*
+!.env.example
+*.db
+*.egg-info

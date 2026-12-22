@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports: ["${APP_PORT:-8000}:8000"]
+    environment:
+      DATABASE_URL: postgresql://bugdrill:${DB_PASSWORD:?set it in .env}@db/bugdrill
+      SECRET_KEY: ${SECRET_KEY:?set it in .env}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bugdrill
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bugdrill"]
+      interval: 2s
+      retries: 20
+    restart: unless-stopped
+volumes:
+  data:

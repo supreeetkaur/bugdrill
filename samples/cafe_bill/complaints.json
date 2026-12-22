@@ -1,0 +1,53 @@
+{
+  "test_every_item_is_counted": {
+    "title": "Wrong total for three items",
+    "complaint": "I ordered a coffee, a tea and a cake. That is 330, but my bill says something else.",
+    "shows": "assert"
+  },
+  "test_quantity_multiplies_the_price": {
+    "title": "Wrong price for three teas",
+    "complaint": "I asked for three teas and the price for them makes no sense."
+  },
+  "test_one_item_is_allowed": {
+    "title": "Cannot order one coffee",
+    "complaint": "I just want one coffee. The app will not let me order it!"
+  },
+  "test_zero_items_is_refused": {
+    "title": "An order for zero coffees",
+    "complaint": "Someone sent us an order for zero coffees and the system accepted it."
+  },
+  "test_member_gets_discount_at_exactly_500": {
+    "title": "No member discount at 500",
+    "complaint": "I am a member and my bill came to exactly 500. Where is my 10% off?",
+    "shows": "assert 0 =="
+  },
+  "test_no_discount_below_500": {
+    "title": "Discount on small bills",
+    "complaint": "Accounts here. Members are getting money off on small bills. That should not happen."
+  },
+  "test_no_discount_for_non_members": {
+    "title": "Discount for non-members",
+    "complaint": "Why are people without a membership getting the member discount?"
+  },
+  "test_delivery_is_free_over_1000": {
+    "title": "Charged for free delivery",
+    "complaint": "I spent more than 1000 and I was still charged for delivery."
+  },
+  "test_delivery_is_charged_at_exactly_1000": {
+    "title": "Wrong delivery fee at 1000",
+    "complaint": "The delivery team says an order of exactly 1000 went out with the wrong delivery fee."
+  },
+  "test_far_delivery_costs_more": {
+    "title": "Wrong fee for far delivery",
+    "complaint": "I live 5 km away and the delivery fee on my bill is wrong."
+  },
+  "test_full_bill_for_a_member": {
+    "title": "Wrong bill for a member",
+    "complaint": "I am a member, I had three sandwiches delivered, and the final amount is wrong."
+  },
+  "test_takeaway_has_no_delivery_fee": {
+    "title": "Wrong total for takeaway",
+    "complaint": "I picked up my own two coffees and the total is not right.",
+    "shows": "assert"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "test_loan_lasts_14_days": {
+    "title": "Wrong return date",
+    "complaint": "The return date printed on my slip is wrong. I was told I get two weeks.",
+    "shows": "assert"
+  },
+  "test_same_book_cannot_be_lent_twice": {
+    "title": "One book lent twice",
+    "complaint": "Two people both say they have borrowed our only copy of Dune.",
+    "shows": "DID NOT RAISE"
+  },
+  "test_member_can_reach_the_limit": {
+    "title": "Stopped before the limit",
+    "complaint": "My card says I can take two books, but it stopped me at one.",
+    "shows": "cannot borrow"
+  },
+  "test_member_cannot_pass_the_limit": {
+    "title": "Borrowed over the limit",
+    "complaint": "A member with a one book limit walked out with two.",
+    "shows": "DID NOT RAISE"
+  },
+  "test_late_member_cannot_borrow": {
+    "title": "Late member can still borrow",
+    "complaint": "Someone with a book that is six days late was allowed to borrow another one.",
+    "shows": "DID NOT RAISE"
+  },
+  "test_member_can_borrow_on_the_due_day": {
+    "title": "Blocked on the due day",
+    "complaint": "My book is due today, not yesterday. Why am I blocked from borrowing?",
+    "shows": "cannot borrow"
+  },
+  "test_returned_book_is_available_again": {
+    "title": "Returned book is not on the shelf",
+    "complaint": "I gave the book back and the system still will not show it on the shelf.",
+    "shows": "assert"
+  },
+  "test_no_fee_on_the_due_day": {
+    "title": "Late fee on the due day",
+    "complaint": "I returned my book on the due date and was charged a late fee.",
+    "shows": "assert"
+  },
+  "test_fee_after_one_late_day": {
+    "title": "Wrong fee for one late day",
+    "complaint": "I was one day late. The fee on my account is not 5.",
+    "shows": "assert"
+  },
+  "test_fee_stops_at_the_maximum": {
+    "title": "Wrong maximum fee",
+    "complaint": "The sign says late fees stop at 200. Mine is not 200.",
+    "shows": "assert"
+  },
+  "test_next_due_is_the_earliest_date": {
+    "title": "Reminder for the wrong book",
+    "complaint": "The reminder told me about the wrong book. Another one was due before it.",
+    "shows": "assert datetime"
+  },
+  "test_next_due_with_no_books": {
+    "title": "Reminders break with no books",
+    "complaint": "I have no books at home and the reminders page still breaks for me."
+  }
+}

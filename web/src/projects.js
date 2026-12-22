@@ -5,7 +5,7 @@ import { endingOf } from './names'
 const MAX_FILES = 60
 const MAX_SIZE = 300_000
 
-const sampleFiles = import.meta.glob('../../samples/*/*.{py,java,go,php,rb,js,ts,sql,json}', {
+const sampleFiles = import.meta.glob('../../samples/*/*.{py,java,go,php,rb,js,jsx,ts,sql,json}', {
   query: '?raw',
   import: 'default',
   eager: true,
@@ -46,6 +46,13 @@ export const samples = [
     'This code sells seats in a small cinema. There are five rows, A to E, with eight seats in each. It sells seats, cancels them, and finds free seats next to each other.',
   ),
   sample(
+    'order_api',
+    'node',
+    'Medium',
+    'Orders of a shop',
+    'This code is the server of an online shop, made with Express and MongoDB. You can ask for the orders, add one, and cancel one that is not sent yet. At the end, it sends itself seven requests.',
+  ),
+  sample(
     'bank',
     'java',
     'Medium',
@@ -74,6 +81,13 @@ export const samples = [
     'This code works out what you pay in a car park. 30 minutes are free, then it is 40 for each hour you started, and never more than 200.',
   ),
   sample(
+    'todo_list',
+    'react',
+    'Easy',
+    'To-do list',
+    'This code is a to-do list, made with React. We type in the box, tick the boxes and press the buttons, and write down what the page shows each time.',
+  ),
+  sample(
     'cart',
     'javascript',
     'Easy',
@@ -96,6 +110,7 @@ export const samples = [
   ),
 ]
 
+export const languageOfProject = (name) => samples.find((project) => project.name === name)?.language
 export const samplesIn = (language) => samples.filter((project) => project.language === language)
 export const problemsIn = (language) => samplesIn(language).flatMap((project) => project.problems)
 

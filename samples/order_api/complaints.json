@@ -1,0 +1,61 @@
+{
+  "Line 1 of what it prints": {
+    "title": "The list of orders",
+    "complaint": "I want to see both orders, the biggest one on top. That is not what I get.",
+    "where": [
+      "= Order.find(",
+      "total: 1 }"
+    ]
+  },
+  "Line 2 of what it prints": {
+    "title": "Orders from 500",
+    "complaint": "I asked for all orders from 500. Leo has 900 and Mira has exactly 500, so I want both.",
+    "where": [
+      "$gt:"
+    ]
+  },
+  "Line 3 of what it prints": {
+    "title": "A very small order",
+    "complaint": "Sam ordered something for 1. That should give a new order with the answer 201, and it does not.",
+    "where": [
+      "total >= 0",
+      "if (customer",
+      "total <= 1",
+      "= Order.create",
+      "status(200)"
+    ]
+  },
+  "Line 4 of what it prints": {
+    "title": "An order without a name",
+    "complaint": "Somebody ordered without a name. The answer should be 400 with a clear text, and it is not.",
+    "where": [
+      "customer && total",
+      "status(401)"
+    ]
+  },
+  "Line 5 of what it prints": {
+    "title": "Mira wants to cancel",
+    "complaint": "Order 1 is new, so Mira can still cancel it. That does not work the way it should.",
+    "where": [
+      "= Order.findById",
+      "if (order) return",
+      "!== 'sent'"
+    ]
+  },
+  "Line 6 of what it prints": {
+    "title": "Already on its way",
+    "complaint": "The order of Leo is already sent. Cancelling it should give the answer 409, and it does not.",
+    "where": [
+      "status(408)",
+      "status(410)"
+    ]
+  },
+  "Line 7 of what it prints": {
+    "title": "There is no order 9",
+    "complaint": "Somebody wants to cancel order 9, and we do not have that one. The answer should be 404.",
+    "where": [
+      "status(403)",
+      "status(405)"
+    ]
+  }
+}

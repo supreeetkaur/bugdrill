@@ -15,7 +15,7 @@ import {
 import Editor from './Editor'
 import { Difference } from './Front'
 import { LANGUAGE_NAMES, languageOf } from './names'
-import { isTest, problemsIn } from './projects'
+import { isTest, languageOfProject, problemsIn } from './projects'
 
 export default function Problem({ drill, update, done, opening, error, onOpen, onAgain }) {
   const paths = Object.keys(onlyCode(drill.files)).filter((path) => !isTest(path))
@@ -25,7 +25,9 @@ export default function Problem({ drill, update, done, opening, error, onOpen, o
   const [problem, setProblem] = useState('')
   const over = drill.status !== 'open'
   const finished = drill.status === 'solved' || drill.typed
-  const language = languageOf(drill.path)
+  const language = languageOfProject(drill.project) ?? languageOf(drill.path)
+
+  const isPage = languageOf(drill.path) === 'react' // one mistake changes every step after it, so show the first
 
   // Running takes a moment. When it finishes, we need the newest drill and not the one from before.
   const latest = useRef(drill)
@@ -102,7 +104,8 @@ export default function Problem({ drill, update, done, opening, error, onOpen, o
         )}
 
         <h2>What goes wrong</h2>
-        <Failures result={drill.result} />
+        <Failures result={drill.result} most={isPage ? 1 : 3} />
+        {isPage && <p className="soft">[Add] is a button, [ ] is an empty box, and [x] is a ticked box.</p>}
         {drill.tried && (
           <details>
             <summary className="soft">What we tried</summary>
@@ -181,11 +184,11 @@ export default function Problem({ drill, update, done, opening, error, onOpen, o
   )
 }
 
-function Failures({ result }) {
+function Failures({ result, most }) {
   const failing = result.checks.filter((check) => !check.ok)
   return (
     <ul className="failures">
-      {failing.slice(0, 3).map((check) => {
+      {failing.slice(0, most).map((check) => {
         const { title, pair } = sayOnce(check)
         return (
           <li key={check.name}>
@@ -195,7 +198,7 @@ function Failures({ result }) {
           </li>
         )
       })}
-      {failing.length > 3 && <li>and {failing.length - 3} more</li>}
+      {failing.length > most && <li>and {failing.length - most} more</li>}
     </ul>
   )
 }

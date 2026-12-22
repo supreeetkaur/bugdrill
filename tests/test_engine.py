@@ -1,4 +1,6 @@
 import asyncio
+import json
+from pathlib import Path
 
 import pytest
 
@@ -101,6 +103,27 @@ def test_other_languages(path, source, name, line, wrong):
     assert wrong in [bug["new"] for bug in engine.find_bugs(path, source) if bug["line"] == line]
 
 
+@pytest.mark.parametrize(
+    "line, wrong",
+    [
+        ("const order = await Order.findById(id)", "const order = Order.findById(id)"),
+        ("return res.status(a)", "res.status(a)"),
+        ("setTasks([...tasks, task])", "setTasks([task])"),
+        ("setTask({ ...task, done })", "setTask({ done })"),
+        ("Order.find({ total: { $gte: least } })", "Order.find({ total: { $gt: least } })"),
+    ],
+)
+def test_mistakes_in_react_and_node(line, wrong):
+    source = "app.get('/orders/:id', async (req, res) => {{\n  {}\n}})\n"
+    assert [function["name"] for function in engine.find_functions("a.js", source.format(line))] == [
+        "GET /orders/:id"
+    ]
+    assert engine.language_of("App.jsx") == "javascript"
+    assert source.format(wrong) in [
+        engine.plant(source.format(line), bug) for bug in engine.find_bugs("a.js", source.format(line))
+    ]
+
+
 def test_main_is_left_alone_when_there_are_other_functions():
     source = "func add(a int) int {\n\treturn a + 1\n}\n\nfunc main() {\n\tfmt.Println(add(5))\n}\n"
     assert {bug["line"] for bug in engine.find_bugs("a.go", source)} == {1}
@@ -183,6 +206,18 @@ def test_hints_go_from_the_function_to_the_line():
     places = [(hint["path"], hint["first"], hint["last"]) for hint in drill["hints"]]
     assert places == [("a.py", 4, 5), ("a.py", 4, 5), ("a.py", 5, 5)]
     assert drill["tried"] == "def test_twice():\n    assert twice(2) == 4"
+
+
+SAMPLES = Path(__file__).parent.parent / "samples"
+
+
+@pytest.mark.parametrize("path", sorted(SAMPLES.glob("*/complaints.json")), ids=lambda path: path.parent.name)
+def test_every_place_in_the_ready_problems_is_real(path):
+    code = [file for file in path.parent.iterdir() if engine.language_of(file.name)]
+    new_lines = [bug["new"] for file in code for bug in engine.find_bugs(file.name, file.read_text())]
+    for texts in json.loads(path.read_text()).values():
+        for words in texts.get("where", []):
+            assert any(words in line for line in new_lines), words
 
 
 def test_the_customer_tells_the_truth():

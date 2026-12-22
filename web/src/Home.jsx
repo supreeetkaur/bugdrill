@@ -39,6 +39,9 @@ console.log(total([120, 30, 180]))
 console.log(withDiscount(500))
 `
 
+// How we find out what the code does.
+const WATCH = { react: 'We press its buttons', node: 'We send it requests' }
+
 // SQL needs a database, so it only works in a project.
 const PASTE = Object.keys(LANGUAGE_NAMES).filter((language) => language !== 'sql')
 
@@ -47,12 +50,12 @@ function exampleIn(language) {
   if (language === 'typescript') return TYPESCRIPT
   if (language === 'javascript') return TYPESCRIPT.replace(/: number(\[\])?/g, '')
   const { files } = samplesIn(language)[0]
-  return Object.entries(files).find(([path]) => languageOf(path) === language)[1]
+  return Object.entries(files).find(([path]) => languageOf(path))[1]
 }
 
 export default function Home({ drill, isDone, ready, opening, error, onStart }) {
   const [code, setCode] = useState(drill?.pasted ? drill.original[drill.path] : '')
-  const [language, setLanguage] = useState(drill?.pasted ? languageOf(drill.path) : 'python')
+  const [language, setLanguage] = useState(guessLanguage(code) || 'python')
 
   function change(text) {
     setCode(text)
@@ -93,7 +96,7 @@ export default function Home({ drill, isDone, ready, opening, error, onStart }) 
         </div>
         <textarea
           aria-label="Your code"
-          placeholder="Paste your code here. It has to print its answers."
+          placeholder={WATCH[language] ? 'Paste one file here.' : 'Paste your code here. It has to print its answers.'}
           value={code}
           onChange={(event) => change(event.target.value)}
           rows={14}
@@ -111,7 +114,7 @@ export default function Home({ drill, isDone, ready, opening, error, onStart }) 
               <Check size={16} className="good" /> Works right now
             </li>
             <li>
-              <Check size={16} className="good" /> Prints its answers
+              <Check size={16} className="good" /> {WATCH[language] ?? 'Prints its answers'}
             </li>
             <li>
               <Check size={16} className="good" /> Stays in this browser

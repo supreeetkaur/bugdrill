@@ -7,8 +7,8 @@ import { runJavaScript } from './runjs'
 
 const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
 
-// browser.py calls this one when a project is written in JavaScript or TypeScript.
-self.runJavaScript = (files) => JSON.stringify(runJavaScript(JSON.parse(files)))
+// browser.py calls this one for JavaScript, TypeScript, React and Node.
+self.runJavaScript = async (files) => JSON.stringify(await runJavaScript(JSON.parse(files)))
 // And this one for Go, Java, PHP and Ruby.
 self.runLanguage = async (language, code) => JSON.stringify(await runLanguage(language, code))
 

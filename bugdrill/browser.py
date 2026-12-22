@@ -21,8 +21,8 @@ os.environ["COLUMNS"] = "300"  # a wide page, so pytest does not cut its message
 
 async def run_tests(files):
     tests = [path for path in files if engine.is_test(path)]
-    if any(path.endswith((".js", ".ts")) for path in tests or files):
-        result = json.loads(js.runJavaScript(json.dumps(files)))
+    if any(engine.language_of(path) in ["javascript", "typescript"] for path in tests or files):
+        result = json.loads(await js.runJavaScript(json.dumps(files)))
     elif tests:
         result = run_pytest(files)
     else:

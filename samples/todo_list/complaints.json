@@ -1,0 +1,43 @@
+{
+  "Line 1 of what it prints": {
+    "title": "The page opens wrong",
+    "complaint": "I just opened my list. I have one thing left to do, and something on the page is not right.",
+    "where": [
+      "text !== ''",
+      "length !== 0",
+      "length === 0 ||"
+    ]
+  },
+  "Line 3 of what it prints": {
+    "title": "Ticking a task",
+    "complaint": "I ticked Pay rent. Now both of my tasks should be done, and my list looks different.",
+    "where": [
+      "task.id !== id ?",
+      "? { done"
+    ]
+  },
+  "Line 5 of what it prints": {
+    "title": "Adding a task",
+    "complaint": "I typed tea and pressed Add. I should have my two old tasks and one new one, with 2 left to do.",
+    "where": [
+      "done: true }]",
+      "setTasks([{"
+    ]
+  },
+  "Line 6 of what it prints": {
+    "title": "Deleting a task",
+    "complaint": "I deleted Pay rent. Only that one should go, and that is not what I see.",
+    "where": [
+      "length - 1",
+      "length + 0",
+      "task.id === id))"
+    ]
+  },
+  "Line 7 of what it prints": {
+    "title": "One task left",
+    "complaint": "I still have one task to do, and the page does not show it like that.",
+    "where": [
+      "length === 1"
+    ]
+  }
+}

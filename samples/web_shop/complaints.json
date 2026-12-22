@@ -1,26 +1,56 @@
 {
   "Line 1 of what it prints": {
     "title": "The items do not add up",
-    "complaint": "Two lamps for 400 each and two cables for 100 each. That is 1000, and your shop says something else."
+    "complaint": "Two lamps for 400 each and two cables for 100 each. That is 1000, and your shop says something else.",
+    "where": [
+      "$total = 1",
+      "$total = $item",
+      "/ $item"
+    ]
   },
   "Line 2 of what it prints": {
     "title": "Wrong amount at the end",
-    "complaint": "My items cost 1000 and shipping is 60. That is not what I was asked to pay."
+    "complaint": "My items cost 1000 and shipping is 60. That is not what I was asked to pay.",
+    "where": [
+      "!== 'SAVE10'",
+      "'SAVE10' ||",
+      "< 1500",
+      "return 61",
+      "return 59",
+      "$left - shipping"
+    ]
   },
   "Line 3 of what it prints": {
     "title": "My coupon",
-    "complaint": "I used SAVE10 on an order of 1000. I should pay 900 and shipping, and I do not."
+    "complaint": "I used SAVE10 on an order of 1000. I should pay 900 and shipping, and I do not.",
+    "where": [
+      "> 1000",
+      ">= 1001",
+      "$total, 11",
+      "+ discount"
+    ]
   },
   "Line 4 of what it prints": {
     "title": "I am a member",
-    "complaint": "Members get free shipping. My order was 1000, and the amount to pay is not 1000."
+    "complaint": "Members get free shipping. My order was 1000, and the amount to pay is not 1000.",
+    "where": [
+      "$isMember &&"
+    ]
   },
   "Line 5 of what it prints": {
     "title": "It says sold out",
-    "complaint": "You have two lamps and I want two. Your shop says that is not possible."
+    "complaint": "You have two lamps and I want two. Your shop says that is not possible.",
+    "where": [
+      ">= $stock",
+      "< $stock",
+      "return false"
+    ]
   },
   "Line 6 of what it prints": {
     "title": "Sold too many",
-    "complaint": "We have one lamp left, and the shop just sold two of them."
+    "complaint": "We have one lamp left, and the shop just sold two of them.",
+    "where": [
+      "return true"
+    ]
   }
 }

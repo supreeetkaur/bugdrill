@@ -16,6 +16,7 @@ const MODES = {
   go: go(),
   php: php(),
   ruby: StreamLanguage.define(ruby),
+  react: javascript({ jsx: true, typescript: true }),
   javascript: javascript(),
   typescript: javascript({ typescript: true }),
   sql: sql(),

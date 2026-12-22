@@ -1,26 +1,51 @@
 {
   "Line 1 of what it prints": {
     "title": "Free parking is not free",
-    "complaint": "The sign says the first 30 minutes are free. I stayed exactly 30 minutes and had to pay."
+    "complaint": "The sign says the first 30 minutes are free. I stayed exactly 30 minutes and had to pay.",
+    "where": [
+      "@minutes < FREE",
+      "unless @minutes",
+      "return 1 if"
+    ]
   },
   "Line 2 of what it prints": {
     "title": "One minute too long",
-    "complaint": "I stayed for 61 minutes. That is two hours, so 80. The machine wanted something else."
+    "complaint": "I stayed for 61 minutes. That is two hours, so 80. The machine wanted something else.",
+    "where": [
+      "* 60.0",
+      "/ 61.0",
+      ">= FREE",
+      "hours / PER"
+    ]
   },
   "Line 3 of what it prints": {
     "title": "The most you can pay",
-    "complaint": "The sign says a day never costs more than 200. I stayed for 10 hours, and the amount was wrong."
+    "complaint": "The sign says a day never costs more than 200. I stayed for 10 hours, and the amount was wrong.",
+    "where": [
+      "].max"
+    ]
   },
   "Line 4 of what it prints": {
     "title": "I lost my ticket",
-    "complaint": "A lost ticket costs 200. The machine wanted a different amount."
+    "complaint": "A lost ticket costs 200. The machine wanted a different amount.",
+    "where": [
+      "MOST unless"
+    ]
   },
   "Line 5 of what it prints": {
     "title": "The day does not add up",
-    "complaint": "I added up all the tickets of today. The report shows something else."
+    "complaint": "I added up all the tickets of today. The report shows something else.",
+    "where": [
+      "total = 1",
+      "total = ticket"
+    ]
   },
   "Line 6 of what it prints": {
     "title": "The second floor stays closed",
-    "complaint": "All four places are taken, and one car stays for 10 hours. The second floor should open."
+    "complaint": "All four places are taken, and one car stays for 10 hours. The second floor should open.",
+    "where": [
+      "> places",
+      "all?"
+    ]
   }
 }

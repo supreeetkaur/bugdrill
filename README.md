@@ -2,7 +2,7 @@
 
 Paste code that works. BugDrill secretly breaks one line. You find it and fix it.
 
-It works with your own **Python, Java, Go, PHP, Ruby, JavaScript and TypeScript**, or a whole project with tests. There are also 93 ready
+It works with your own **Python, Node.js (Express and MongoDB), React, JavaScript, TypeScript, Java, Go, PHP and Ruby**, or a whole project with tests. There are also 105 ready
 problems, some of them in SQL. If you are stuck, it shows you where to look, one step at a time, right inside the code.
 
 It does not find bugs you already have. It makes sure you know your own code well enough to fix it.
@@ -60,6 +60,8 @@ flowchart LR
 - **Visitors' code never runs on the server.** Running strangers' code safely is hard. Here it runs in the
   visitor's own browser, in a web worker with [Pyodide](https://pyodide.org). A loop that never ends is stopped by
   replacing the worker. JavaScript and TypeScript tests use a small runner I can explain line by line (`runjs.js`).
+  React is drawn on a page in memory, and every button is pressed (`page.js`). Express and MongoDB are small versions I wrote
+  myself (`express.js`, `mongo.js`), so no real server or database is needed.
   Java, Go, PHP and Ruby run through WebAssembly builds made by others, and `languages.js` makes them all answer in the same way.
 - **One engine, three places.** The terminal, the server and the browser all use the same `engine.py`.
 - **The login token is not in a cookie.** Code imported from GitHub runs in a worker on the same site. A cookie
@@ -94,7 +96,7 @@ Then open http://localhost:8000. Tests: `pytest`, and `npm test` in `web`.
 | `bugdrill/drill.py`, `cli.py` | the terminal version |
 | `bugdrill/api.py`, `auth.py`, `db.py` | accounts and history |
 | `bugdrill/browser.py` | the part that runs in the visitor's browser |
-| `course/`, `bugdrill/course.py` | 65 lessons that build this whole app, line by line (private, so `course/` is not in this repository) |
+| `course/`, `bugdrill/course.py` | 68 lessons that build this whole app, line by line (private, so `course/` is not in this repository) |
 | `bugdrill/mcp_server.py` | tools for AI assistants |
 | `web/src` | the React website |
 | `evals/run.py` | the measurement above |
@@ -114,7 +116,8 @@ Set `SECRET_KEY` to a long random value. Set `PRIVATE_COURSE=1` if only the firs
 - Pasted code has to print its answers, and print the same every time. `input()` does not work.
 - Your own project needs tests that pass: pytest for Python and SQL, Vitest or Jest for JavaScript and TypeScript.
 - Java, Go, PHP and Ruby work for one pasted file, not for whole projects, and only with the libraries that come with the language.
-- JavaScript tests that wait (async), JSX, and projects that import packages do not work in the browser yet.
+- React and Node work for one pasted file. Other packages (axios, Next.js, Tailwind components) are not there, and there is no
+  internet, so `fetch` needs your own data. The small Express and MongoDB know the common parts, not everything.
 - Java, C++ and Go would need a server that runs strangers' code safely. That is not built.
 - In the browser, a project can use only libraries that Pyodide has, and tests that read other files may fail.
   The terminal version does not have these limits.

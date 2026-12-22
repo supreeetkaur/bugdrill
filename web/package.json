@@ -17,7 +17,9 @@
     "@codemirror/legacy-modes": "^6.5.5",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@uiw/react-codemirror": "^4.25.15",
+    "linkedom": "^0.18.15",
     "lucide-react": "^1.95.0",
+    "mingo": "^7.2.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sucrase": "^3.35.1"

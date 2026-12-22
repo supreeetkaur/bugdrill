@@ -9,6 +9,8 @@ const CODE = {
   php: '<?php\nfunction f($a) { return $a; }\necho f(1);',
   ruby: 'def f(a)\n  a\nend\n\nputs f(1)',
   javascript: 'const f = (a) => a\nconsole.log(f(1))',
+  node: "const express = require('express')\nconst app = express()\napp.get('/', (req, res) => res.send('hi'))",
+  react: 'export default function App() {\n  return <h1>Hi</h1>\n}',
   typescript: 'const f = (a: number) => a\nconsole.log(f(1))',
 }
 
@@ -18,5 +20,8 @@ test('the words in the code tell the language', () => {
 })
 
 test('every language has an ending for its files', () => {
-  for (const language of Object.keys(CODE)) assert.equal(languageOf(`code.${endingOf(language)}`), language)
+  for (const language of Object.keys(CODE)) {
+    const wanted = language === 'node' ? 'javascript' : language
+    assert.equal(languageOf(`code.${endingOf(language)}`), wanted)
+  }
 })

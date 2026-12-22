@@ -17,6 +17,9 @@ export const KIND_NAMES = {
   wrong_method: 'Add / remove mixed up',
   wrong_join: 'Wrong join',
   wrong_order: 'Sorted the wrong way',
+  no_await: 'Does not wait',
+  no_return: 'Does not stop',
+  lost_items: 'Old things lost',
 }
 
 export function onlyCode(files) {
@@ -118,9 +121,26 @@ export function gotAndWanted(message) {
 // "Total: 5" and "Total: 7" both start with "Total". Say it once, above the two boxes.
 export function sayOnce(check) {
   const pair = gotAndWanted(check.message)
-  const label = pair?.[0].match(/^[^:?]+[:?] /)?.[0]
-  if (!label || !pair[1].startsWith(label)) return { title: readable(check.name), pair }
-  return { title: label.replace(/: $/, ''), pair: pair.map((text) => text.slice(label.length)) }
+  const label = pair?.[0].match(/^.+?[:?] /)?.[0]
+  if (!label || !pair[1].startsWith(label)) return { title: readable(check.name), pair: pair && onlyDifferent(pair) }
+  return { title: label.replace(/: $/, ''), pair: onlyDifferent(pair.map((text) => text.slice(label.length))) }
+}
+
+// A whole page is a lot to read. Keep the part that is different, and two words around it.
+export function onlyDifferent(pair) {
+  if (Math.max(...pair.map((text) => text.length)) < 60) return pair
+  const [got, wanted] = pair.map((text) => text.split(' '))
+  const most = Math.min(got.length, wanted.length)
+  let start = 0
+  while (start < most && got[start] === wanted[start]) start++
+  let end = 0
+  while (end < most - start && got.at(-1 - end) === wanted.at(-1 - end)) end++
+  start = Math.max(start - 2, 0)
+  end = Math.max(end - 2, 0)
+  return [got, wanted].map((words) => {
+    const middle = words.slice(start, words.length - end).join(' ')
+    return `${start ? '… ' : ''}${middle}${end ? ' …' : ''}`
+  })
 }
 
 export function plain(message) {

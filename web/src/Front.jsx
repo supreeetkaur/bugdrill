@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 const STEPS = [
   ['Paste code that works', 'Your own code, or code that AI wrote for you. We run it once and remember what it prints.'],
-  ['We break one line', 'Only one, and in a small way: a > becomes a <, or a 10 becomes an 11. Everything else stays as it was.'],
+  ['We break one line', 'Only one, and in a small way: a > becomes a <, or an await is gone. Everything else stays as it was.'],
   ['You find it and fix it', 'You see what it prints now and what it should print. Change the line and press Run.'],
   ['Stuck? Type the answer', 'Look at the right line, then type it into the code yourself and run it. Typing it is how you remember it.'],
 ]
@@ -11,8 +11,10 @@ const STEPS = [
 const WORKS = [
   'It works right now, so the only mistake in it is ours',
   'It prints its answers, for example print(total([120, 30]))',
+  'A React component. We type in it and press its buttons',
+  'A Node server with Express and MongoDB. We send it requests',
   'It prints the same every time you run it',
-  'Python, Java, Go, PHP, Ruby, JavaScript or TypeScript',
+  'Or any Python, Java, Go, PHP, Ruby, JavaScript or TypeScript',
   'Or a whole Python, JavaScript or TypeScript project with tests',
 ]
 
@@ -20,13 +22,17 @@ const DOES_NOT = [
   'Code that already has a bug. We cannot tell your mistake from ours',
   'Code that waits for someone to type, such as input()',
   'Random numbers or the time of day',
-  'Code that needs a database, the internet or a framework, such as React or Spring',
+  'Code that needs the internet, or a framework such as Next.js, Django or Spring',
 ]
 
 const QUESTIONS = [
   [
     'Can I use one part of a big app?',
     'Yes. Copy the whole function, not only one line, and what it needs. Then print an answer from it. Without an answer, nobody can tell if a line is right.',
+  ],
+  [
+    'How does it test React and Node code?',
+    'It draws your component on a pretend page, types in the boxes and presses every button. For a server, it visits every GET address. To test a POST, add a line at the end: request(\'POST\', \'/orders\', { total: 50 }). MongoDB is a small copy in memory, so your real data is never touched.',
   ],
   ['Does it find the bugs I already have?', 'No. It does the opposite: it breaks code that works, so you can check if you understand it.'],
   ['Where does my code go?', 'Nowhere. It runs inside this browser tab. Our server never sees it.'],

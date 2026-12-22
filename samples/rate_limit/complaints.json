@@ -1,26 +1,55 @@
 {
   "Line 1 of what it prints": {
     "title": "My requests are counted wrong",
-    "complaint": "I sent three requests in the last minute. Your dashboard shows a different number."
+    "complaint": "I sent three requests in the last minute. Your dashboard shows a different number.",
+    "where": [
+      "count := 1",
+      "count = 1",
+      "count += ",
+      "< 59 {",
+      "!= user && now-request.Second < 60 {"
+    ]
   },
   "Line 2 of what it prints": {
     "title": "Old requests",
-    "complaint": "A request from exactly 60 seconds ago should not count any more. The number I see is wrong."
+    "complaint": "A request from exactly 60 seconds ago should not count any more. The number I see is wrong.",
+    "where": [
+      "<= 60 {",
+      "< 61 {"
+    ]
   },
   "Line 3 of what it prints": {
     "title": "No limit on the free plan",
-    "complaint": "A free user already sent three requests this minute, and we still let them send more."
+    "complaint": "A free user already sent three requests this minute, and we still let them send more.",
+    "where": [
+      "return 4",
+      "plan !=",
+      "<= limitFor"
+    ]
   },
   "Line 4 of what it prints": {
     "title": "Pro does not help",
-    "complaint": "I pay for pro, so I should get five requests a minute. I am blocked after three."
+    "complaint": "I pay for pro, so I should get five requests a minute. I am blocked after three.",
+    "where": [
+      "> limitFor"
+    ]
   },
   "Line 5 of what it prints": {
     "title": "How long do I wait?",
-    "complaint": "The page tells me how many seconds I have to wait. The number is wrong."
+    "complaint": "The page tells me how many seconds I have to wait. The number is wrong.",
+    "where": [
+      "oldest - 60",
+      "60 + now",
+      "61 - now",
+      "59 - now",
+      "> 60 && request"
+    ]
   },
   "Line 6 of what it prints": {
     "title": "Why do I have to wait?",
-    "complaint": "I sent only one request. I should not have to wait at all."
+    "complaint": "I sent only one request. I should not have to wait at all.",
+    "where": [
+      "return 1"
+    ]
   }
 }

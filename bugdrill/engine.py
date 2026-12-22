@@ -13,7 +13,9 @@ LANGUAGES = {
     ".php": "php",
     ".rb": "ruby",
     ".js": "javascript",
+    ".jsx": "javascript",
     ".ts": "typescript",
+    ".tsx": "typescript",
     ".sql": "sql",
 }
 
@@ -67,6 +69,18 @@ KINDS = {
         "Which row comes first here, and which one should?",
         "The sorting goes the wrong way.",
     ),
+    "no_await": (
+        "Which line here takes time? Does the code wait for it?",
+        "Without await, the code goes on before the answer is there.",
+    ),
+    "no_return": (
+        "The answer is sent here. Does the function stop after that?",
+        "Without return, the function goes on and does the rest too.",
+    ),
+    "lost_items": (
+        "What was in this list before? Is it still in there after this line?",
+        "The three dots copy the old things into the new one. Without them, the old things are gone.",
+    ),
 }
 
 # kind, what to look for, what to put there
@@ -112,6 +126,17 @@ JAVASCRIPT = [
     ("wrong_builtin", ".some(", ".every("),
     ("wrong_builtin", ".every(", ".some("),
 ]
+# Mistakes that only happen in React, Express and MongoDB.
+WEB = [
+    ("no_await", "await ", ""),
+    ("no_return", "return res.", "res."),
+    ("boundary", "$gte", "$gt"),
+    ("boundary", "$gt:", "$gte:"),
+    ("boundary", "$lte", "$lt"),
+    ("boundary", "$lt:", "$lte:"),
+    ("lost_total", "$inc", "$set"),
+    ("wrong_order", ": -1", ": 1"),
+]
 # Go, Java and PHP look a lot like JavaScript, so they use its list and a few more.
 BACKEND = [
     ("negation", " == ", " != "),
@@ -153,13 +178,14 @@ SWAPS = {
     "go": EVERYWHERE + JAVASCRIPT + BACKEND,
     "php": EVERYWHERE + JAVASCRIPT + BACKEND,
     "ruby": EVERYWHERE + RUBY,
-    "javascript": EVERYWHERE + JAVASCRIPT,
-    "typescript": EVERYWHERE + JAVASCRIPT,
+    "javascript": EVERYWHERE + JAVASCRIPT + WEB,
+    "typescript": EVERYWHERE + JAVASCRIPT + WEB,
     "sql": EVERYWHERE + SQL,
 }
 
 COMMENTS = ("#", "//", "*", "/*", "--")
 NOT_FUNCTIONS = ["if", "for", "while", "switch", "catch", "function"]
+ROUTE = re.compile(r"""\s*\w+\.(get|post|put|patch|delete)\(["'`](/.*?)["'`],""")
 MAX_TRIES = 60
 
 
@@ -210,9 +236,12 @@ def function_name(line, language):
     elif language == "java":
         found = re.match(r"\s+(?:[\w<>\[\], ?.]+ )?(\w+)\(.*\{$", line)
     else:
+        route = ROUTE.match(line)  # app.get('/orders', ...) has no name, so call it GET /orders
+        if route:
+            return f"{route[1].upper()} {route[2]}"
         found = (
             re.search(r"\bfunction (\w+)", line)
-            or re.search(r"\bconst (\w+) = (?:async )?\(.*=>", line)
+            or re.search(r"\bconst (\w+)(?:: [^=]+)? = (?:async )?(?:\(.*|\w+ )=>", line)
             or re.match(r"\s+(?:async )?(\w+)\(.*\{$", line)
         )
     if found and found.group(1) not in NOT_FUNCTIONS:
@@ -271,6 +300,10 @@ def ways_to_break(line, before, language):
     for kind, old, new in SWAPS[language]:
         if old in line:
             ways.append((kind, line.replace(old, new, 1)))
+
+    if language in ["javascript", "typescript"]:
+        for found in re.finditer(r"([\[{] ?)\.\.\.[\w.]+, ", line):  # [...list, item] becomes [item]
+            ways.append(("lost_items", line[: found.start()] + found[1] + line[found.end() :]))
 
     for found in re.finditer(r"\b\d+\b", line):
         number = int(found.group())
@@ -362,12 +395,16 @@ async def make_drill(files, run_tests, known, wanted=""):
     It is async, because in the browser some languages answer a little later.
 
     `wanted` is the name of a test. If it is given, only a bug that makes this test fail is good.
-    A complaint can also say what the failing test `shows`, so the customer is always telling the truth.
+    A complaint can also say what the failing test `shows`, so the customer is always telling the truth,
+    and `where` the bug should be: a few words from each broken line that fits. That also saves many tries.
     """
     bugs = []
     for path, source in files.items():
         if language_of(path) and not is_test(path) and not path.endswith("schema.sql"):
             bugs += find_bugs(path, source)
+    where = known.get(wanted, {}).get("where")
+    if where:
+        bugs = [bug for bug in bugs if any(words in bug["new"] for words in where)]
     random.shuffle(bugs)
 
     for bug in bugs if wanted else bugs[:MAX_TRIES]:
